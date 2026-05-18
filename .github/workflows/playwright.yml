@@ -1,0 +1,29 @@
+name: Playwright API Tests(Windows)
+
+on: 
+  push:
+    branches: ["main"]
+  pull_request:
+    branches: ["main"]
+  
+jobs:
+  api-tests:
+    runs-on: windows-latest
+    
+    steps: 
+      - name: Checkout do código
+        uses: actions/checkout@v4
+      
+      - name: Setup Node.jobs
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      
+      - name: Instalar dependencias 
+        run: npm ci
+      
+      - name: Instalar Playwright
+        run: npx platwright install
+      
+      - name: Rodar testes de API
+        run: npx platwright test
